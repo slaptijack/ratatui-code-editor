@@ -18,3 +18,9 @@ jobs:
 
       - name: Run tests
         run: cargo test --workspace
+
+      - name: Build with no language grammars
+        run: cargo build -p ratatui-code-editor --no-default-features --features crossterm
+
+      - name: Test with a single language enabled
+        run: cargo test -p ratatui-code-editor --no-default-features --features "crossterm,language-rust"

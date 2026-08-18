@@ -85,6 +85,18 @@ editor.set_code_folding_options(CodeFoldingOptions {
 - Bash
 - Markdown
 
+All of the above are enabled by default via the `all-languages` feature. If you only need a
+subset, disable default features and opt into individual languages with `language-<name>`
+Cargo features (e.g. `language-rust`, `language-python`, `language-c-sharp`):
+
+```toml
+ratatui-code-editor = {
+    version = "0.0.6",
+    default-features = false,
+    features = ["crossterm", "language-rust"]
+}
+```
+
 ## Quick Start
 
 Add this to your `Cargo.toml`:

@@ -126,22 +126,39 @@ impl Code {
 
     fn get_language(lang: &str) -> Option<Language> {
         match lang {
+            #[cfg(feature = "language-rust")]
             "rust" => Some(tree_sitter_rust::LANGUAGE.into()),
+            #[cfg(feature = "language-javascript")]
             "javascript" => Some(tree_sitter_javascript::LANGUAGE.into()),
+            #[cfg(feature = "language-typescript")]
             "typescript" => Some(tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into()),
+            #[cfg(feature = "language-python")]
             "python" => Some(tree_sitter_python::LANGUAGE.into()),
+            #[cfg(feature = "language-go")]
             "go" => Some(tree_sitter_go::LANGUAGE.into()),
+            #[cfg(feature = "language-java")]
             "java" => Some(tree_sitter_java::LANGUAGE.into()),
+            #[cfg(feature = "language-c-sharp")]
             "c_sharp" => Some(tree_sitter_c_sharp::LANGUAGE.into()),
+            #[cfg(feature = "language-c")]
             "c" => Some(tree_sitter_c::LANGUAGE.into()),
+            #[cfg(feature = "language-cpp")]
             "cpp" => Some(tree_sitter_cpp::LANGUAGE.into()),
+            #[cfg(feature = "language-html")]
             "html" => Some(tree_sitter_html::LANGUAGE.into()),
+            #[cfg(feature = "language-css")]
             "css" => Some(tree_sitter_css::LANGUAGE.into()),
+            #[cfg(feature = "language-yaml")]
             "yaml" => Some(tree_sitter_yaml::LANGUAGE.into()),
+            #[cfg(feature = "language-json")]
             "json" => Some(tree_sitter_json::LANGUAGE.into()),
+            #[cfg(feature = "language-toml")]
             "toml" => Some(tree_sitter_toml_ng::LANGUAGE.into()),
+            #[cfg(feature = "language-shell")]
             "shell" => Some(tree_sitter_bash::LANGUAGE.into()),
+            #[cfg(feature = "language-markdown")]
             "markdown" => Some(tree_sitter_md::LANGUAGE.into()),
+            #[cfg(feature = "language-markdown")]
             "markdown-inline" => Some(tree_sitter_md::INLINE_LANGUAGE.into()),
             _ => None,
         }
